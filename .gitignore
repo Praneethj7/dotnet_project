@@ -1,0 +1,6 @@
+.env
+*.key
+.DS_Store
+bin/
+obj/
+node_modules/
