@@ -1,0 +1,282 @@
+/* LTIBB Professional UI Refresh
+   Presentation-only stylesheet. Keeps existing markup, routes and application behavior. */
+:root{
+  --brand:#9f1834;
+  --brand-deep:#741329;
+  --brand-soft:#fff0f3;
+  --ink:#182230;
+  --muted:#667085;
+  --canvas:#f5f7fa;
+  --surface:#ffffff;
+  --line:#e7eaf0;
+  --accent:#e34b65;
+  --success:#16835d;
+  --shadow:0 18px 48px rgba(22,34,51,.09);
+  --shadow-sm:0 8px 24px rgba(22,34,51,.07);
+  --radius:18px;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0!important;
+  color:var(--ink)!important;
+  background:var(--canvas)!important;
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;
+  font-size:16px!important;
+  line-height:1.65!important;
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+img{max-width:100%;height:auto}
+a{color:var(--brand);text-decoration:none;transition:color .2s ease}
+a:hover{color:var(--brand-deep)}
+h1,h2,h3,h4,h5,h6{color:var(--ink);line-height:1.2;font-weight:750;letter-spacing:-.025em}
+p{color:var(--muted);line-height:1.75}
+.section-container{width:100%;max-width:none!important}
+.max-content-container{width:min(1160px,calc(100% - 48px))!important;max-width:1160px!important;margin-left:auto!important;margin-right:auto!important}
+button,input[type=submit],input[type=button],.button,.button-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:12px 21px!important;border:1px solid transparent!important;
+  border-radius:10px!important;background:var(--brand)!important;color:#fff!important;
+  font:700 14px/1.2 Inter,"Segoe UI",Arial,sans-serif!important;letter-spacing:.01em;
+  box-shadow:0 7px 18px rgba(159,24,52,.18);cursor:pointer;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+button:hover,input[type=submit]:hover,input[type=button]:hover,.button:hover,.button-primary:hover{
+  background:var(--brand-deep)!important;color:#fff!important;transform:translateY(-2px);
+  box-shadow:0 11px 24px rgba(159,24,52,.22)
+}
+input:not([type=submit]):not([type=button]):not([type=radio]):not([type=checkbox]),
+select,textarea{
+  width:100%;max-width:100%;min-height:48px;padding:12px 14px!important;
+  border:1px solid #d9dee7!important;border-radius:10px!important;
+  background:#fff!important;color:var(--ink)!important;font:500 15px Inter,"Segoe UI",Arial,sans-serif!important;
+  box-shadow:none!important;outline:none;transition:border-color .18s,box-shadow .18s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--brand)!important;box-shadow:0 0 0 4px rgba(159,24,52,.09)!important
+}
+label{font-weight:650;color:#344054}
+form{max-width:100%}
+table{border-collapse:collapse}
+table:not(form table){
+  width:100%;margin:24px 0;background:#fff;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)
+}
+table:not(form table) th{padding:14px 16px!important;background:var(--brand-deep)!important;color:#fff!important;text-align:left}
+table:not(form table) td{padding:13px 16px!important;border-bottom:1px solid var(--line)!important;background:#fff!important;color:#344054}
+form table{
+  width:min(100%,820px);margin:28px auto!important;padding:24px;
+  border:1px solid var(--line);border-radius:18px;border-spacing:0 12px!important;
+  background:#fff;box-shadow:var(--shadow)
+}
+form table td{padding:8px 12px!important;vertical-align:middle;color:#344054;font-weight:550}
+form table tr td:first-child{width:34%;color:#344054;font-weight:700}
+form table input,form table select{min-width:0}
+#select{
+  width:min(100% - 40px,820px);margin:34px auto;padding:28px!important;
+  border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)
+}
+#select p{color:var(--ink);font-weight:700}
+
+/* Homepage */
+.home-container,.donate-blood-container,.find-donor-container,
+.blood-donation-chart-container,.blood-donation-facts-container{
+  width:100%;min-height:100vh;overflow:hidden;background:var(--canvas)!important
+}
+.home-hero,.donate-blood-hero,.find-donor-hero,
+.blood-donation-chart-hero,.blood-donation-facts-hero{
+  position:relative!important;isolation:isolate;display:flex;align-items:center;
+  min-height:390px!important;height:auto!important;padding:64px 0!important;
+  overflow:hidden;background:linear-gradient(118deg,#651126 0%,#9f1834 52%,#d94b63 100%)!important;
+}
+.home-hero:before,.donate-blood-hero:before,.find-donor-hero:before,
+.blood-donation-chart-hero:before,.blood-donation-facts-hero:before{
+  content:"";position:absolute;z-index:-1;width:470px;height:470px;right:-90px;top:-150px;
+  border:1px solid rgba(255,255,255,.18);border-radius:50%;
+  box-shadow:0 0 0 42px rgba(255,255,255,.045),0 0 0 86px rgba(255,255,255,.035)
+}
+.home-hero:after,.donate-blood-hero:after,.find-donor-hero:after,
+.blood-donation-chart-hero:after,.blood-donation-facts-hero:after{
+  content:"";position:absolute;z-index:-1;width:180px;height:180px;left:-70px;bottom:-110px;
+  border-radius:50%;background:rgba(255,255,255,.07)
+}
+.home-max-width,.donate-blood-max-width,.find-donor-max-width,
+.blood-donation-chart-max-width,.blood-donation-facts-max-width{
+  width:min(1160px,calc(100% - 48px))!important;max-width:1160px!important;margin:auto!important
+}
+.home-content-container,.donate-blood-content-container,.find-donor-content-container,
+.blood-donation-chart-content-container,.blood-donation-facts-content-container{
+  position:relative!important;z-index:1;width:100%;height:auto!important;min-height:250px;
+  display:flex;align-items:center;justify-content:space-between;gap:40px;
+  margin:0 auto;padding:0!important
+}
+.home-heading{max-width:720px;color:#fff!important;font-size:clamp(38px,5.5vw,66px)!important;line-height:1.08!important;font-weight:800!important}
+.home-text,.home-text06,.home-text09,.donate-blood-text,.find-donor-text,
+.donate-blood-text02,.find-donor-text02,.blood-donation-chart-text05,
+.blood-donation-facts-text03{color:#fff!important}
+.home-text06,.home-text09{display:block;max-width:650px;color:rgba(255,255,255,.84)!important;font-size:17px;line-height:1.75}
+.home-image{width:min(34vw,350px)!important;max-width:350px!important;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.22))}
+.home-header{
+  position:sticky;top:0;z-index:50;width:100%;min-height:72px;padding:0 max(24px,calc((100% - 1160px)/2));
+  display:flex;align-items:center;justify-content:flex-end;background:rgba(255,255,255,.96)!important;
+  border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(22,34,51,.045);backdrop-filter:blur(12px)
+}
+.home-nav,.home-nav1{display:flex;align-items:center;gap:12px}
+.home-navlink,.home-navlink1{
+  display:inline-flex;align-items:center;padding:12px 16px;border-radius:9px;
+  color:#344054!important;font-size:14px;font-weight:700;transition:all .2s
+}
+.home-navlink:hover,.home-navlink1:hover{background:var(--brand-soft);color:var(--brand)!important}
+.home-section-one,.home-section-two,.home-section-three,.home-section-four,.home-section-five{
+  padding:70px 24px!important;background:var(--canvas)!important
+}
+.home-container1,.home-cards-container,.home-grid-card-container{
+  width:min(1160px,100%);margin:0 auto;display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px!important
+}
+.home-navlink2,.home-navlink3,.home-navlink4,.home-navlink5{display:block;min-width:0}
+.home-card,.home-card1,.home-card2,.home-card3,.home-grid-card,.home-feature-card{
+  position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:240px;
+  max-width:none!important;margin:0!important;padding:28px!important;
+  display:flex;flex-direction:column;align-items:flex-start;gap:15px;
+  border:1px solid var(--line)!important;border-radius:18px!important;background:#fff!important;
+  box-shadow:var(--shadow-sm)!important;transition:transform .2s ease,box-shadow .2s ease
+}
+.home-card:hover,.home-card1:hover,.home-card2:hover,.home-card3:hover,
+.home-grid-card:hover,.home-feature-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)!important}
+.home-card h4,.home-card1 h4,.home-card2 h4,.home-card3 h4{font-size:21px;color:var(--ink)}
+.home-icon02,.home-icon04,.home-icon06,.home-icon08{width:38px;height:38px;fill:var(--brand)!important}
+.home-text11,.home-text18,.home-text{line-height:1.7}
+.home-text16,.home-text24,.home-text30{margin-top:auto;color:var(--brand);font-weight:750}
+
+/* Inner content pages: neutralise old fixed/absolute layout and build clean sections */
+[class*="-section-one"],[class*="-section-four"],[class*="-section-five"],
+[class*="-section-five1"],[class*="-section-five2"],[class*="-section-six"]{
+  height:auto!important;min-height:0!important;position:relative!important;
+  padding:64px 24px!important;background:var(--canvas)!important
+}
+[class*="-section-four"]{background:#fff!important}
+[class*="-max-width1"],[class*="-max-width2"],[class*="-max-width3"],
+[class*="-max-width4"],[class*="-max-width5"],[class*="-max-width6"]{
+  width:min(1160px,calc(100% - 0px))!important;max-width:1160px!important;
+  height:auto!important;margin:0 auto!important;position:relative!important;inset:auto!important
+}
+[class*="-text"]:not(.home-text):not(.home-text06):not(.home-text09){
+  line-height:1.65
+}
+[class*="-card"]{
+  border-radius:18px!important
+}
+[class*="-cards-container"],[class*="-cards-container1"],[class*="-cards-container2"]{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;
+  gap:22px!important;width:100%;height:auto!important;align-items:stretch!important
+}
+[class*="-grid-card"]{
+  position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
+  min-height:210px;padding:26px!important;margin:0!important;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;
+  background:#fff!important;border:1px solid var(--line)!important;border-radius:17px!important;
+  box-shadow:var(--shadow-sm)!important;transition:transform .2s ease,box-shadow .2s ease
+}
+[class*="-grid-card"]:hover{transform:translateY(-4px);box-shadow:var(--shadow)!important}
+[class*="-grid-card"] img{max-height:150px;max-width:100%;object-fit:contain;margin:0 auto 8px}
+[class*="-grid-card"] span{color:#475467!important;line-height:1.7}
+[class*="-image-container"],[class*="-input-container"]{min-width:0;max-width:100%}
+[class*="-image"]{max-width:100%;object-fit:contain}
+[class*="-text01"],[class*="-text04"],[class*="-text05"]{line-height:1.4}
+[class*="-section-six"] h1,[class*="-section-six"] h2{font-size:clamp(26px,3vw,38px)!important}
+[class*="-section-six"] .max-content-container{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+[class*="-input-container"]{flex:1 1 300px}
+[class*="-container1"]{max-width:100%}
+[class*="-footer"]{padding:38px 24px!important;background:#182230!important;color:#fff!important}
+[class*="-footer"] span,[class*="-footer"] p{color:rgba(255,255,255,.78)!important}
+
+/* Hero panels on inner pages */
+.donate-blood-text,.find-donor-text,.blood-donation-chart-text05,.blood-donation-facts-text03{
+  position:static!important;inset:auto!important;display:block;font-size:clamp(30px,4vw,48px)!important;
+  font-weight:800!important;line-height:1.1!important;margin:0 0 18px!important
+}
+.donate-blood-card,.find-donor-card,.blood-donation-chart-card,.blood-donation-facts-card{
+  position:relative!important;inset:auto!important;left:auto!important;top:auto!important;
+  width:min(100%,390px)!important;max-width:390px!important;height:auto!important;min-height:220px;
+  margin:0!important;padding:30px!important;display:flex;align-items:flex-start!important;
+  justify-content:center;border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:20px!important;background:rgba(255,255,255,.13)!important;
+  box-shadow:0 18px 40px rgba(30,0,10,.16)!important;backdrop-filter:blur(8px)
+}
+.donate-blood-card h4,.find-donor-card h4,.blood-donation-chart-card h4,.blood-donation-facts-card h4{
+  color:#fff!important;font-size:26px!important;text-align:left!important;margin-bottom:10px!important
+}
+.donate-blood-card span,.find-donor-card span,.blood-donation-chart-card span,.blood-donation-facts-card span{
+  position:static!important;inset:auto!important;color:rgba(255,255,255,.9)!important;text-align:left!important
+}
+.donate-blood-icon,.find-donor-icon,.blood-donation-chart-icon,.blood-donation-facts-icon{
+  fill:#fff!important;width:34px!important;height:34px!important;margin:5px 0 12px
+}
+.donate-blood-section-one form,.find-donor-section-one form,.blood-donation-chart-section-one form{
+  max-width:900px;margin:0 auto
+}
+.donate-blood-section-one>*,.find-donor-section-one>*,.blood-donation-chart-section-one>*{max-width:100%}
+.donate-blood-section-one>form>button,.find-donor-section-one>form>button,
+.donate-blood-section-one button,.find-donor-section-one button{margin:8px 0}
+.donate-blood-section-one table,.find-donor-section-one table{margin-top:18px!important}
+.donate-blood-slider,.find-donor-slider,.blood-donation-chart-slider{max-width:1160px;margin:0 auto}
+.donate-blood-left-side,.find-donor-left-side,.blood-donation-chart-left-side{max-width:48%}
+.donate-blood-right-side,.find-donor-right-side,.blood-donation-chart-right-side{flex:1}
+.donate-blood-testimonial,.find-donor-testimonial,.blood-donation-chart-testimonial{color:#344054!important;font-size:18px;line-height:1.8}
+
+/* Login screens */
+.container{
+  min-height:100vh!important;width:100%!important;margin:0!important;padding:28px!important;
+  display:grid!important;place-items:center;
+  background:radial-gradient(circle at 15% 15%,rgba(159,24,52,.12),transparent 30%),
+             radial-gradient(circle at 90% 85%,rgba(227,75,101,.10),transparent 28%),var(--canvas)!important
+}
+#div_login{
+  width:min(440px,calc(100vw - 36px))!important;height:auto!important;margin:0 auto!important;
+  padding:34px!important;border:1px solid var(--line)!important;border-radius:22px!important;
+  background:#fff!important;box-shadow:var(--shadow)!important
+}
+#div_login h1{
+  margin:-34px -34px 28px!important;padding:24px 30px!important;
+  border-radius:21px 21px 0 0;background:linear-gradient(120deg,var(--brand-deep),var(--brand))!important;
+  color:#fff!important;font-size:26px!important;font-weight:800!important;text-align:left
+}
+#div_login div{margin:14px 0!important;padding:0!important}
+#div_login .textbox{width:100%!important;min-height:48px;margin:8px 0!important}
+#but_submit{width:100%;margin-top:14px}
+
+/* Small screens */
+@media(max-width:760px){
+  .max-content-container,.home-max-width,.donate-blood-max-width,.find-donor-max-width,
+  .blood-donation-chart-max-width,.blood-donation-facts-max-width{width:calc(100% - 36px)!important}
+  .home-hero,.donate-blood-hero,.find-donor-hero,.blood-donation-chart-hero,.blood-donation-facts-hero{
+    min-height:0!important;padding:44px 0!important
+  }
+  .home-content-container,.donate-blood-content-container,.find-donor-content-container,
+  .blood-donation-chart-content-container,.blood-donation-facts-content-container{
+    flex-direction:column!important;align-items:flex-start!important;gap:24px!important
+  }
+  .home-heading{font-size:38px!important}
+  .home-image{width:min(70vw,260px)!important;max-width:260px!important;align-self:center}
+  .home-header{position:relative;padding:12px 18px;justify-content:center}
+  .home-nav,.home-nav1{flex-wrap:wrap;justify-content:center}
+  .home-section-one,.home-section-two,.home-section-three,.home-section-four,.home-section-five,
+  [class*="-section-one"],[class*="-section-four"],[class*="-section-five"],
+  [class*="-section-five1"],[class*="-section-five2"],[class*="-section-six"]{padding:42px 18px!important}
+  .home-container1,.home-cards-container,[class*="-cards-container"],[class*="-cards-container1"],[class*="-cards-container2"]{
+    grid-template-columns:1fr!important
+  }
+  .donate-blood-card,.find-donor-card,.blood-donation-chart-card,.blood-donation-facts-card{
+    width:100%!important;max-width:none!important
+  }
+  form table{padding:12px!important;border-spacing:0 8px!important}
+  form table tr{display:block;margin:0 0 12px}
+  form table td{display:block;width:100%!important;padding:5px 8px!important}
+  form table td:first-child{width:100%!important}
+  table:not(form table){display:block;overflow-x:auto;white-space:nowrap}
+  #select{width:calc(100% - 28px);padding:18px!important}
+  #div_login{padding:24px!important}
+  #div_login h1{margin:-24px -24px 24px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
